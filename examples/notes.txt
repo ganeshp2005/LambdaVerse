@@ -1,0 +1,3 @@
+LambdaVerse reads real files.
+Files can contain repeated words.
+This example uses three lines.

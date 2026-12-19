@@ -1,0 +1,6 @@
+version = 0.1
+[default.deploy.parameters]
+stack_name = "lambdaverse"
+resolve_s3 = true
+confirm_changeset = true
+capabilities = "CAPABILITY_IAM"

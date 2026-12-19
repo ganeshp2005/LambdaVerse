@@ -1,0 +1,128 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Parameters:
+  Issuer:
+    Type: String
+    AllowedPattern: 'https://.+'
+  Audience:
+    Type: String
+  Owner:
+    Type: String
+    MinLength: 1
+  Origin:
+    Type: String
+    AllowedPattern: 'https://[^/ *]+|http://localhost:[0-9]+'
+  Prefix:
+    Type: String
+    Default: lv-workshop-
+    AllowedPattern: 'lv-[a-z0-9]{3,16}-'
+Resources:
+  Store:
+    Type: AWS::S3::Bucket
+    Properties:
+      Tags: [{Key: Project, Value: LambdaVerse}]
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      LifecycleConfiguration:
+        Rules:
+          - Id: UploadExpiry
+            Prefix: uploads/
+            Status: Enabled
+            ExpirationInDays: 1
+  WorkerRole:
+    Type: AWS::IAM::Role
+    Properties:
+      Tags: [{Key: Project, Value: LambdaVerse}]
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: {Service: lambda.amazonaws.com}
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: WorkerLogs
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: ['logs:CreateLogGroup','logs:CreateLogStream','logs:PutLogEvents']
+                Resource: !Sub 'arn:aws:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/lambda/${Prefix}*'
+  Gateway:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 5
+        ThrottlingRateLimit: 3
+      CorsConfiguration:
+        AllowOrigins: [!Ref Origin]
+        AllowMethods: [GET, POST, PUT, DELETE, OPTIONS]
+        AllowHeaders: [authorization, content-type]
+      Auth:
+        DefaultAuthorizer: OwnerJwt
+        Authorizers:
+          OwnerJwt:
+            IdentitySource: '$request.header.Authorization'
+            JwtConfiguration:
+              issuer: !Ref Issuer
+              audience: [!Ref Audience]
+  Manager:
+    Type: AWS::Serverless::Function
+    Properties:
+      Tags: {Project: LambdaVerse}
+      CodeUri: .aws-sam-src/
+      Handler: backend.handler.handler
+      Runtime: python3.13
+      MemorySize: 384
+      Timeout: 28
+      ReservedConcurrentExecutions: 1
+      Environment:
+        Variables:
+          BUCKET: !Ref Store
+          PREFIX: !Ref Prefix
+          ROLE: !GetAtt WorkerRole.Arn
+          OWNER: !Ref Owner
+      Events:
+        Routes:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref Gateway
+            Path: /{proxy+}
+            Method: ANY
+      Policies:
+        - Version: '2012-10-17'
+          Statement:
+            - Effect: Allow
+              Action: iam:PassRole
+              Resource: !GetAtt WorkerRole.Arn
+              Condition:
+                StringEquals:
+                  iam:PassedToService: lambda.amazonaws.com
+            - Effect: Allow
+              Action: ['s3:ListBucket','s3:GetBucketNotification','s3:PutBucketNotification']
+              Resource: !GetAtt Store.Arn
+            - Effect: Allow
+              Action: ['s3:GetObject','s3:PutObject']
+              Resource: !Sub '${Store.Arn}/state.json'
+            - Effect: Allow
+              Action: s3:PutObject
+              Resource: !Sub '${Store.Arn}/uploads/*'
+            - Effect: Allow
+              Action: ['lambda:CreateFunction','lambda:TagResource','lambda:GetFunctionConfiguration','lambda:UpdateFunctionConfiguration','lambda:UpdateFunctionCode','lambda:PutFunctionConcurrency','lambda:InvokeFunction','lambda:AddPermission','lambda:DeleteFunction']
+              Resource: !Sub 'arn:aws:lambda:${AWS::Region}:${AWS::AccountId}:function:${Prefix}*'
+            - Effect: Allow
+              Action: ['events:PutRule','events:PutTargets','events:RemoveTargets','events:DeleteRule']
+              Resource: !Sub 'arn:aws:events:${AWS::Region}:${AWS::AccountId}:rule/${Prefix}*'
+            - Effect: Allow
+              Action: ['logs:DescribeLogStreams','logs:GetLogEvents']
+              Resource: !Sub 'arn:aws:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/lambda/${Prefix}*'
+            - Effect: Allow
+              Action: cloudwatch:GetMetricData
+              Resource: '*'
+Outputs:
+  Endpoint:
+    Value: !Sub 'https://${Gateway}.execute-api.${AWS::Region}.amazonaws.com'
+  Bucket:
+    Value: !Ref Store

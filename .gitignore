@@ -1,0 +1,17 @@
+node_modules/
+dist/
+dist-files/
+dist-cloud/
+.file-test-data/
+*.lvtmp
+.env*
+!.env.example
+.deps/
+.samdeps/
+__pycache__/
+.aws-sam/
+samconfig.toml
+*.png
+.aws-sam-src/
+.files-src/
+.venv/

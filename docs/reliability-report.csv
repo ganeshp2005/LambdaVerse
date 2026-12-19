@@ -1,0 +1,17 @@
+run_id,mode,scenario,retry_limit,deduplicate,phase,delivery,file,fault,state,attempt,request_id,source,injected,ok,delay_ms,handler_ms,utc
+7ea1f55a-f4bd-46c9-b17b-bae8f9ef5f05,local demo,mixed,2,true,baseline,1,sample-A.txt,none,success,1,6b6dc564-d39e-4c8c-940f-e1b3bdb30a82,s3,false,true,0,4.092,2026-12-19T12:29:20.603Z
+7ea1f55a-f4bd-46c9-b17b-bae8f9ef5f05,local demo,mixed,2,true,baseline,2,sample-B.txt,temporary,failed,1,0bc0edb7-b017-4fba-a52d-b4d40aa4f403,manual,true,false,0,0.948,2026-12-19T12:29:20.742Z
+7ea1f55a-f4bd-46c9-b17b-bae8f9ef5f05,local demo,mixed,2,true,baseline,3,sample-A.txt,none,success,1,7e7c7390-6293-411b-9019-c9123c7093b7,s3,false,true,0,1.746,2026-12-19T12:29:20.767Z
+7ea1f55a-f4bd-46c9-b17b-bae8f9ef5f05,local demo,mixed,2,true,baseline,4,sample-C.txt,none,success,1,66c4bef7-f5ca-4417-9b23-9017eaddcaf3,s3,false,true,0,0.849,2026-12-19T12:29:20.782Z
+7ea1f55a-f4bd-46c9-b17b-bae8f9ef5f05,local demo,mixed,2,true,baseline,5,sample-D.txt,persistent,failed,1,3965897b-9984-464d-9106-ddc5224f67f1,manual,true,false,0,1.121,2026-12-19T12:29:20.801Z
+7ea1f55a-f4bd-46c9-b17b-bae8f9ef5f05,local demo,mixed,2,true,baseline,6,sample-E.txt,none,success,1,9f88826a-c35d-4381-a7bd-2175c44af54d,s3,false,true,0,0.814,2026-12-19T12:29:20.822Z
+7ea1f55a-f4bd-46c9-b17b-bae8f9ef5f05,local demo,mixed,2,true,policy,1,sample-A.txt,none,success,1,89a11b30-0af7-4192-8e0d-c07ad7e19e22,s3,false,true,0,0.905,2026-12-19T12:29:20.839Z
+7ea1f55a-f4bd-46c9-b17b-bae8f9ef5f05,local demo,mixed,2,true,policy,2,sample-B.txt,temporary,recovered,1,58915b2c-3538-4a4c-aa03-01e31dfcfed5,manual,true,false,0,0.775,2026-12-19T12:29:20.862Z
+7ea1f55a-f4bd-46c9-b17b-bae8f9ef5f05,local demo,mixed,2,true,policy,2,sample-B.txt,temporary,recovered,2,ef63fdf5-b41a-4ed7-bc45-ac7ff98adcf6,s3,false,true,250,0.8,2026-12-19T12:29:21.141Z
+7ea1f55a-f4bd-46c9-b17b-bae8f9ef5f05,local demo,mixed,2,true,policy,3,sample-A.txt,none,skipped,0,,,,,,,
+7ea1f55a-f4bd-46c9-b17b-bae8f9ef5f05,local demo,mixed,2,true,policy,4,sample-C.txt,none,success,1,e22a8774-d2e3-4d45-b9b6-17c73caec860,s3,false,true,0,1.284,2026-12-19T12:29:21.152Z
+7ea1f55a-f4bd-46c9-b17b-bae8f9ef5f05,local demo,mixed,2,true,policy,5,sample-D.txt,persistent,failed,1,dcd74047-6252-4dae-9edf-1a7d5adeab74,manual,true,false,0,0.871,2026-12-19T12:29:21.168Z
+7ea1f55a-f4bd-46c9-b17b-bae8f9ef5f05,local demo,mixed,2,true,policy,5,sample-D.txt,persistent,failed,2,31000188-d144-4b0f-bbb3-ffd10688c351,manual,true,false,250,0.819,2026-12-19T12:29:21.441Z
+7ea1f55a-f4bd-46c9-b17b-bae8f9ef5f05,local demo,mixed,2,true,policy,5,sample-D.txt,persistent,failed,3,a7ef7f5b-b9e7-455d-aa9e-bb85cf185dab,manual,true,false,500,0.58,2026-12-19T12:29:21.958Z
+7ea1f55a-f4bd-46c9-b17b-bae8f9ef5f05,local demo,mixed,2,true,policy,6,sample-E.txt,none,success,1,0088cb1c-51ba-4330-b388-a6225aaae315,s3,false,true,0,1.146,2026-12-19T12:29:21.969Z
+7ea1f55a-f4bd-46c9-b17b-bae8f9ef5f05,local demo,mixed,2,true,repairs,5,sample-D.txt,persistent,recovered,1,f9559726-1658-44c3-92ba-d90542ce0bbb,s3,false,true,0,0.917,2026-12-19T12:29:23.194Z
